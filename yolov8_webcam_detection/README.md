@@ -6,7 +6,7 @@ A production-ready Python project that uses **Ultralytics YOLOv8** and **OpenCV*
 
 ## 📸 Features
 
-- ✅ Real-time object detection via webcam (30 FPS on modern CPU)
+- ✅ Real-time object detection via webcam (speed depends on your CPU or GPU)
 - ✅ Bounding boxes with **class label** + **confidence score**
 - ✅ Live **FPS counter** overlay
 - ✅ Automatic **GPU detection** (CUDA) with CPU fallback
