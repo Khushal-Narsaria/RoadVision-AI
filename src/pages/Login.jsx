@@ -1,133 +1,99 @@
-import React, { useState } from 'react';
-import { useNavigate, Link } from 'react-router-dom';
+import { useState } from 'react';
+import { Link, useNavigate } from 'react-router-dom';
+import { isDemo } from '../api';
+import { DEMO_PASSWORD } from '../api/demoStore';
+import { Logo } from '../components/ui';
 import { useAuth } from '../context/AuthContext';
-import { Eye, EyeOff, Shield, Zap } from 'lucide-react';
-import './Auth.css';
 
-const DEMO_CREDENTIALS = {
-    citizen: { email: 'citizen@demo.com', pass: 'demo123' },
-    admin: { email: 'admin@demo.com', pass: 'demo123' },
-    maintenance: { email: 'crew@demo.com', pass: 'demo123' },
-};
+const DEMO_ACCOUNTS = [
+  { email: 'citizen@example.com', label: 'Citizen' },
+  { email: 'authority@example.com', label: 'Road authority' },
+];
 
-const Login = () => {
-    const navigate = useNavigate();
-    const { login } = useAuth();
-    const [form, setForm] = useState({ email: '', password: '', role: 'citizen' });
-    const [showPass, setShowPass] = useState(false);
-    const [loading, setLoading] = useState(false);
-    const [error, setError] = useState('');
-
-    const set = (k, v) => setForm(f => ({ ...f, [k]: v }));
-
-    const fillDemo = (role) => {
-        const c = DEMO_CREDENTIALS[role];
-        setForm({ email: c.email, password: c.pass, role });
-    };
-
-    const handleSubmit = async (e) => {
-        e.preventDefault();
-        setError('');
-        if (!form.email || !form.password) return setError('Please fill all fields');
-        setLoading(true);
-        await new Promise(r => setTimeout(r, 900));
-        login(form.email, form.role, form.email.split('@')[0]);
-        setLoading(false);
-        navigate('/');
-    };
-
-    return (
-        <div className="auth-page">
-            <div className="auth-bg">
-                {[...Array(20)].map((_, i) => (
-                    <div key={i} className="bg-particle" style={{
-                        left: `${Math.random() * 100}%`,
-                        top: `${Math.random() * 100}%`,
-                        animationDelay: `${Math.random() * 5}s`,
-                        animationDuration: `${4 + Math.random() * 6}s`,
-                    }} />
-                ))}
-                <div className="bg-grid" />
-            </div>
-
-            <div className="auth-card animate-fade-in">
-                {/* Header */}
-                <div className="auth-header">
-                    <div className="auth-logo">
-                        <svg viewBox="0 0 40 40" fill="none" width="44" height="44">
-                            <rect width="40" height="40" rx="10" fill="rgba(0,212,255,0.15)" />
-                            <path d="M20 6L6 13v4l14 7 14-7v-4L20 6z" fill="#00d4ff" opacity="0.9" />
-                            <path d="M6 17v8l14 7V25L6 17z" fill="#00d4ff" opacity="0.5" />
-                            <path d="M34 17v8l-14 7V25l14-8z" fill="#00d4ff" opacity="0.7" />
-                            <circle cx="20" cy="20" r="2.5" fill="white" />
-                        </svg>
-                    </div>
-                    <h1 className="auth-title">RoadVision <span>AI</span></h1>
-                    <p className="auth-subtitle">Smart City Road Monitoring System</p>
-                </div>
-
-                {/* Demo Quick Fill */}
-                <div className="demo-pills">
-                    <span className="demo-label"><Zap size={12} /> Quick Demo:</span>
-                    {['citizen', 'admin', 'maintenance'].map(r => (
-                        <button key={r} className="demo-pill" onClick={() => fillDemo(r)}>
-                            {r === 'citizen' ? '🚴' : r === 'admin' ? '🏛️' : '👷'} {r}
-                        </button>
-                    ))}
-                </div>
-
-                <form onSubmit={handleSubmit} className="auth-form">
-                    {error && <div className="auth-error">{error}</div>}
-
-                    <div className="form-group">
-                        <label className="form-label">Email Address</label>
-                        <input
-                            className="form-input"
-                            type="email"
-                            placeholder="you@example.com"
-                            value={form.email}
-                            onChange={e => set('email', e.target.value)}
-                            autoComplete="email"
-                        />
-                    </div>
-
-                    <div className="form-group">
-                        <label className="form-label">Password</label>
-                        <div className="pass-wrapper">
-                            <input
-                                className="form-input"
-                                type={showPass ? 'text' : 'password'}
-                                placeholder="••••••••"
-                                value={form.password}
-                                onChange={e => set('password', e.target.value)}
-                                autoComplete="current-password"
-                            />
-                            <button type="button" className="pass-toggle" onClick={() => setShowPass(s => !s)}>
-                                {showPass ? <EyeOff size={15} /> : <Eye size={15} />}
-                            </button>
-                        </div>
-                    </div>
-
-                    <div className="form-group">
-                        <label className="form-label">Login As</label>
-                        <select className="form-input" value={form.role} onChange={e => set('role', e.target.value)}>
-                            <option value="citizen">🚴 Citizen</option>
-                            <option value="admin">🏛️ Municipality Admin</option>
-                            <option value="maintenance">👷 Maintenance Crew</option>
-                        </select>
-                    </div>
-
-                    <button type="submit" className="btn btn-primary btn-lg w-full" disabled={loading} style={{ width: '100%', justifyContent: 'center' }}>
-                        {loading ? <><span className="spinner" /> Authenticating...</> : <><Shield size={16} /> Sign In</>}
-                    </button>
-                </form>
-
-                <div className="auth-footer">
-                    <p>Citizens only — <Link to="/register">Create an account</Link></p>
-                </div>
-            </div>
+export function AuthLayout({ children }) {
+  return (
+    <div className="auth">
+      <a className="skip-link" href="#main">Skip to content</a>
+      <aside className="auth-aside" aria-hidden="true">
+        <Logo />
+        <div>
+          <p className="auth-kicker">See a pothole. Report it. Watch it get fixed.</p>
+          <p className="auth-lede">
+            A civic reporting tool: residents send a geotagged photo, an object-detection model points out the damage,
+            and ward engineers move each case from verified to repaired in public view.
+          </p>
         </div>
-    );
-};
+        <div className="auth-lane" />
+      </aside>
+      <main id="main" className="auth-main">
+        {children}
+      </main>
+    </div>
+  );
+}
 
-export default Login;
+export default function Login() {
+  const { login } = useAuth();
+  const navigate = useNavigate();
+  const [form, setForm] = useState({ email: '', password: '' });
+  const [error, setError] = useState('');
+  const [busy, setBusy] = useState(false);
+
+  const submit = async (e, creds = form) => {
+    e?.preventDefault();
+    setError('');
+    setBusy(true);
+    try {
+      await login(creds.email, creds.password);
+      navigate('/', { replace: true });
+    } catch (err) {
+      setError(err.message);
+      setBusy(false);
+    }
+  };
+
+  return (
+    <AuthLayout>
+      <div className="auth-card">
+        <h1>Sign in</h1>
+        <p className="muted">
+          {isDemo
+            ? 'Demo mode: accounts and reports are stored only in this browser.'
+            : 'Use your RoadVision account.'}
+        </p>
+        <form onSubmit={submit} className="form" noValidate>
+          <div className="field">
+            <label htmlFor="email">Email</label>
+            <input id="email" type="email" autoComplete="email" required value={form.email}
+              onChange={(e) => setForm({ ...form, email: e.target.value })} />
+          </div>
+          <div className="field">
+            <label htmlFor="password">Password</label>
+            <input id="password" type="password" autoComplete="current-password" required value={form.password}
+              onChange={(e) => setForm({ ...form, password: e.target.value })} />
+          </div>
+          {error && <p className="form-error" role="alert">{error}</p>}
+          <button type="submit" className="btn btn-primary btn-block" disabled={busy || !form.email || !form.password}>
+            {busy ? 'Signing in…' : 'Sign in'}
+          </button>
+        </form>
+        {(isDemo || import.meta.env.VITE_SHOW_DEMO_LOGIN === 'true') && (
+          <div className="demo-accounts">
+            <p className="muted">Try a seeded demo account (password <code>{DEMO_PASSWORD}</code>):</p>
+            <div className="demo-buttons">
+              {DEMO_ACCOUNTS.map((a) => (
+                <button key={a.email} type="button" className="btn btn-ghost" disabled={busy}
+                  onClick={() => submit(null, { email: a.email, password: DEMO_PASSWORD })}>
+                  Continue as {a.label}
+                </button>
+              ))}
+            </div>
+          </div>
+        )}
+        <p className="auth-switch">
+          New here? <Link to="/register">Create an account</Link>
+        </p>
+      </div>
+    </AuthLayout>
+  );
+}

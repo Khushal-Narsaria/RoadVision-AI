@@ -1,75 +1,67 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
+import { isDemo } from '../api';
 import { useAuth } from '../context/AuthContext';
-import { UserPlus } from 'lucide-react';
-import './Auth.css';
+import { AuthLayout } from './Login';
 
-const Register = () => {
-    const navigate = useNavigate();
-    const { login } = useAuth();
-    const [form, setForm] = useState({ name: '', email: '', phone: '', password: '', confirm: '', location: '' });
-    const [loading, setLoading] = useState(false);
-    const [error, setError] = useState('');
-    const set = (k, v) => setForm(f => ({ ...f, [k]: v }));
+export default function Register() {
+  const { register } = useAuth();
+  const navigate = useNavigate();
+  const [form, setForm] = useState({ name: '', email: '', password: '', invite_code: '' });
+  const [error, setError] = useState('');
+  const [busy, setBusy] = useState(false);
+  const set = (k) => (e) => setForm({ ...form, [k]: e.target.value });
 
-    const handleSubmit = async (e) => {
-        e.preventDefault();
-        if (!form.name || !form.email || !form.password) return setError('Please fill required fields');
-        if (form.password !== form.confirm) return setError('Passwords do not match');
-        setLoading(true);
-        await new Promise(r => setTimeout(r, 900));
-        login(form.email, 'citizen', form.name);
-        navigate('/');
-    };
+  const submit = async (e) => {
+    e.preventDefault();
+    setError('');
+    if (form.password.length < 8) return setError('Password must be at least 8 characters.');
+    setBusy(true);
+    try {
+      await register({ ...form, invite_code: form.invite_code || undefined });
+      navigate('/', { replace: true });
+    } catch (err) {
+      setError(err.message);
+      setBusy(false);
+    }
+  };
 
-    return (
-        <div className="auth-page">
-            <div className="auth-bg"><div className="bg-grid" /></div>
-            <div className="auth-card animate-fade-in">
-                <div className="auth-header">
-                    <h1 className="auth-title">Create <span>Account</span></h1>
-                    <p className="auth-subtitle">Join RoadVision AI as a Citizen</p>
-                </div>
-                <form onSubmit={handleSubmit} className="auth-form">
-                    {error && <div className="auth-error">{error}</div>}
-                    <div className="auth-split">
-                        <div className="form-group">
-                            <label className="form-label">Full Name *</label>
-                            <input className="form-input" placeholder="John Doe" value={form.name} onChange={e => set('name', e.target.value)} />
-                        </div>
-                        <div className="form-group">
-                            <label className="form-label">Mobile *</label>
-                            <input className="form-input" placeholder="+91 9876543210" value={form.phone} onChange={e => set('phone', e.target.value)} />
-                        </div>
-                    </div>
-                    <div className="form-group">
-                        <label className="form-label">Email Address *</label>
-                        <input className="form-input" type="email" placeholder="you@example.com" value={form.email} onChange={e => set('email', e.target.value)} />
-                    </div>
-                    <div className="auth-split">
-                        <div className="form-group">
-                            <label className="form-label">Password *</label>
-                            <input className="form-input" type="password" placeholder="••••••••" value={form.password} onChange={e => set('password', e.target.value)} />
-                        </div>
-                        <div className="form-group">
-                            <label className="form-label">Confirm Password *</label>
-                            <input className="form-input" type="password" placeholder="••••••••" value={form.confirm} onChange={e => set('confirm', e.target.value)} />
-                        </div>
-                    </div>
-                    <div className="form-group">
-                        <label className="form-label">Location (optional)</label>
-                        <input className="form-input" placeholder="City / Area" value={form.location} onChange={e => set('location', e.target.value)} />
-                    </div>
-                    <button type="submit" className="btn btn-primary btn-lg" style={{ width: '100%', justifyContent: 'center' }} disabled={loading}>
-                        {loading ? <><span className="spinner" /> Creating Account...</> : <><UserPlus size={16} /> Create Account</>}
-                    </button>
-                </form>
-                <div className="auth-footer">
-                    <p>Already have an account? <Link to="/login">Sign In</Link></p>
-                </div>
+  return (
+    <AuthLayout>
+      <div className="auth-card">
+        <h1>Create an account</h1>
+        <p className="muted">Citizens can report damage and follow each repair.</p>
+        <form onSubmit={submit} className="form">
+          <div className="field">
+            <label htmlFor="name">Name</label>
+            <input id="name" autoComplete="name" required minLength={2} maxLength={80} value={form.name} onChange={set('name')} />
+          </div>
+          <div className="field">
+            <label htmlFor="email">Email</label>
+            <input id="email" type="email" autoComplete="email" required value={form.email} onChange={set('email')} />
+          </div>
+          <div className="field">
+            <label htmlFor="password">Password</label>
+            <input id="password" type="password" autoComplete="new-password" required minLength={8} value={form.password}
+              onChange={set('password')} aria-describedby="pw-hint" />
+            <p id="pw-hint" className="hint">At least 8 characters.</p>
+          </div>
+          {!isDemo && (
+            <div className="field">
+              <label htmlFor="invite">Authority invite code (optional)</label>
+              <input id="invite" value={form.invite_code} onChange={set('invite_code')} aria-describedby="invite-hint" />
+              <p id="invite-hint" className="hint">Only road-authority staff receive a code.</p>
             </div>
-        </div>
-    );
-};
-
-export default Register;
+          )}
+          {error && <p className="form-error" role="alert">{error}</p>}
+          <button type="submit" className="btn btn-primary btn-block" disabled={busy}>
+            {busy ? 'Creating account…' : 'Create account'}
+          </button>
+        </form>
+        <p className="auth-switch">
+          Already registered? <Link to="/login">Sign in</Link>
+        </p>
+      </div>
+    </AuthLayout>
+  );
+}
