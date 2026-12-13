@@ -1,96 +1,71 @@
-import React from 'react';
-import { HashRouter, Routes, Route, Navigate } from 'react-router-dom';
+import { lazy, Suspense } from 'react';
+import { HashRouter, Navigate, Outlet, Route, Routes } from 'react-router-dom';
+import AppShell from './components/AppShell';
+import { Loading } from './components/ui';
 import { AuthProvider, useAuth } from './context/AuthContext';
 import { ThemeProvider } from './context/ThemeContext';
-import AppLayout from './components/Layout/AppLayout';
 import Login from './pages/Login';
 import Register from './pages/Register';
 
-// Citizen Pages
-import CitizenDashboard from './pages/citizen/CitizenDashboard';
-import ReportDamage from './pages/citizen/ReportDamage';
-import MyReports from './pages/citizen/MyReports';
-import MapView from './pages/citizen/MapView';
-import SafeRoute from './pages/citizen/SafeRoute';
-import LiveDetection from './pages/citizen/LiveDetection';
+const Overview = lazy(() => import('./pages/Overview'));
+const ReportDamage = lazy(() => import('./pages/ReportDamage'));
+const MyReports = lazy(() => import('./pages/MyReports'));
+const ReportDetail = lazy(() => import('./pages/ReportDetail'));
+const CityMap = lazy(() => import('./pages/CityMap'));
+const SafeRoute = lazy(() => import('./pages/SafeRoute'));
+const Detect = lazy(() => import('./pages/Detect'));
+const Queue = lazy(() => import('./pages/Queue'));
+const Alerts = lazy(() => import('./pages/Alerts'));
+const Analytics = lazy(() => import('./pages/Analytics'));
+const Settings = lazy(() => import('./pages/Settings'));
 
-// Admin Pages
-import AdminDashboard from './pages/admin/AdminDashboard';
-import CityMap from './pages/admin/CityMap';
-import ReportsManagement from './pages/admin/ReportsManagement';
-import Analytics from './pages/admin/Analytics';
-import AlertsPanel from './pages/admin/AlertsPanel';
-
-// Maintenance Pages
-import MaintenanceDashboard from './pages/maintenance/MaintenanceDashboard';
-import TaskDetail from './pages/maintenance/TaskDetail';
-
-// Settings (shared)
-import Settings from './pages/Settings';
-
-const ProtectedRoute = ({ children }) => {
-  const { user } = useAuth();
-  return user ? children : <Navigate to="/login" replace />;
-};
-
-const RoleRouter = () => {
-  const { user } = useAuth();
+function RequireUser({ role }) {
+  const { user, ready } = useAuth();
+  if (!ready) return <Loading label="Restoring your session" />;
   if (!user) return <Navigate to="/login" replace />;
-  if (user.role === 'admin') return <Navigate to="/admin/dashboard" replace />;
-  if (user.role === 'maintenance') return <Navigate to="/maintenance/dashboard" replace />;
-  return <Navigate to="/citizen/dashboard" replace />;
-};
+  if (role && user.role !== role) return <Navigate to="/" replace />;
+  return <Outlet />;
+}
 
-const AppRoutes = () => {
-  const { user } = useAuth();
+function GuestOnly({ children }) {
+  const { user, ready } = useAuth();
+  if (!ready) return <Loading />;
+  return user ? <Navigate to="/" replace /> : children;
+}
+
+export default function App() {
   return (
-    <Routes>
-      <Route path="/login" element={user ? <Navigate to="/" replace /> : <Login />} />
-      <Route path="/register" element={user ? <Navigate to="/" replace /> : <Register />} />
-      <Route path="/" element={<ProtectedRoute><RoleRouter /></ProtectedRoute>} />
-
-      {/* Citizen Routes */}
-      <Route path="/citizen" element={<ProtectedRoute><AppLayout /></ProtectedRoute>}>
-        <Route path="dashboard" element={<CitizenDashboard />} />
-        <Route path="report" element={<ReportDamage />} />
-        <Route path="reports" element={<MyReports />} />
-        <Route path="map" element={<MapView />} />
-        <Route path="safe-route" element={<SafeRoute />} />
-        <Route path="live-detection" element={<LiveDetection />} />
-        <Route path="settings" element={<Settings />} />
-      </Route>
-
-      {/* Admin Routes */}
-      <Route path="/admin" element={<ProtectedRoute><AppLayout /></ProtectedRoute>}>
-        <Route path="dashboard" element={<AdminDashboard />} />
-        <Route path="map" element={<CityMap />} />
-        <Route path="reports" element={<ReportsManagement />} />
-        <Route path="analytics" element={<Analytics />} />
-        <Route path="alerts" element={<AlertsPanel />} />
-        <Route path="settings" element={<Settings />} />
-      </Route>
-
-      {/* Maintenance Routes */}
-      <Route path="/maintenance" element={<ProtectedRoute><AppLayout /></ProtectedRoute>}>
-        <Route path="dashboard" element={<MaintenanceDashboard />} />
-        <Route path="task/:id" element={<TaskDetail />} />
-        <Route path="map" element={<MapView />} />
-        <Route path="settings" element={<Settings />} />
-      </Route>
-
-      <Route path="*" element={<Navigate to="/" replace />} />
-    </Routes>
+    <HashRouter>
+      <ThemeProvider>
+        <AuthProvider>
+          <Suspense fallback={<Loading />}>
+            <Routes>
+              <Route path="/login" element={<GuestOnly><Login /></GuestOnly>} />
+              <Route path="/register" element={<GuestOnly><Register /></GuestOnly>} />
+              <Route element={<RequireUser />}>
+                <Route element={<AppShell />}>
+                  <Route index element={<Overview />} />
+                  <Route path="map" element={<CityMap />} />
+                  <Route path="route" element={<SafeRoute />} />
+                  <Route path="detect" element={<Detect />} />
+                  <Route path="reports/:id" element={<ReportDetail />} />
+                  <Route path="settings" element={<Settings />} />
+                  <Route element={<RequireUser role="citizen" />}>
+                    <Route path="report" element={<ReportDamage />} />
+                    <Route path="my-reports" element={<MyReports />} />
+                  </Route>
+                  <Route element={<RequireUser role="authority" />}>
+                    <Route path="queue" element={<Queue />} />
+                    <Route path="alerts" element={<Alerts />} />
+                    <Route path="analytics" element={<Analytics />} />
+                  </Route>
+                </Route>
+              </Route>
+              <Route path="*" element={<Navigate to="/" replace />} />
+            </Routes>
+          </Suspense>
+        </AuthProvider>
+      </ThemeProvider>
+    </HashRouter>
   );
-};
-
-const App = () => (
-  <HashRouter>
-    <ThemeProvider>
-      <AuthProvider>
-        <AppRoutes />
-      </AuthProvider>
-    </ThemeProvider>
-  </HashRouter>
-);
-
-export default App;
+}

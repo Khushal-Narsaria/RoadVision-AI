@@ -1,0 +1,103 @@
+{
+ "rows": [
+  [
+   320,
+   320,
+   100,
+   50,
+   4,
+   0.91
+  ],
+  [
+   322,
+   321,
+   98,
+   52,
+   4,
+   0.8
+  ],
+  [
+   322,
+   321,
+   98,
+   52,
+   0,
+   0.55
+  ],
+  [
+   600,
+   500,
+   60,
+   30,
+   1,
+   0.4
+  ],
+  [
+   50,
+   600,
+   40,
+   40,
+   2,
+   0.2
+  ],
+  [
+   5,
+   170,
+   30,
+   30,
+   3,
+   0.66
+  ]
+ ],
+ "scale": 0.5,
+ "pad_x": 0,
+ "pad_y": 160,
+ "width": 1280,
+ "height": 640,
+ "expected": [
+  {
+   "box": [
+    540.0,
+    270.0,
+    740.0,
+    370.0
+   ],
+   "confidence": 0.91,
+   "label": "Pothole",
+   "damage_type": "pothole"
+  },
+  {
+   "box": [
+    0.0,
+    0.0,
+    40.0,
+    50.0
+   ],
+   "confidence": 0.66,
+   "label": "Surface damage",
+   "damage_type": "surface_damage"
+  },
+  {
+   "box": [
+    546.0,
+    270.0,
+    742.0,
+    374.0
+   ],
+   "confidence": 0.55,
+   "label": "Alligator crack",
+   "damage_type": "alligator_crack"
+  },
+  {
+   "box": [
+    1140.0,
+    640.0,
+    1260.0,
+    640.0
+   ],
+   "confidence": 0.4,
+   "label": "Transverse crack",
+   "damage_type": "transverse_crack"
+  }
+ ]
+}

@@ -1,11 +1,29 @@
+# Render Blueprint for the RoadVision API (free plan). The model runs as ONNX, so no PyTorch is installed.
+# Free instances have no persistent disk: SQLite resets on redeploy or sleep. Set DATABASE_URL to a
+# hosted Postgres (and add psycopg[binary] to requirements.txt) for durable data.
 services:
   - type: web
-    name: roadvision-ai-backend
-    env: python
+    name: roadvision-api
+    runtime: python
     plan: free
     rootDir: backend
-    buildCommand: pip install -r requirements.txt && python download_road_model.py
+    buildCommand: pip install -r requirements.txt
     startCommand: uvicorn main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/health
     envVars:
-      - key: PORT
-        value: 8000
+      - key: PYTHON_VERSION
+        value: 3.11.11
+      - key: APP_ENV
+        value: production
+      - key: SECRET_KEY
+        generateValue: true
+      - key: CORS_ORIGINS
+        value: https://khushal-narsaria.github.io
+      - key: SEED_DEMO
+        value: "true"
+      - key: DEMO_PASSWORD
+        sync: false
+      - key: AUTHORITY_INVITE_CODE
+        sync: false
+      - key: MAX_UPLOAD_MB
+        value: "6"

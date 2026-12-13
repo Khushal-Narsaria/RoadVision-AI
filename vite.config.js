@@ -1,8 +1,10 @@
-import { defineConfig } from 'vite'
-import react from '@vitejs/plugin-react'
+import react from '@vitejs/plugin-react';
+import { defineConfig } from 'vite';
 
-// https://vite.dev/config/
 export default defineConfig({
   plugins: [react()],
-  base: '/RoadVision-AI/',
-})
+  base: process.env.VITE_BASE || '/RoadVision-AI/',
+  build: { chunkSizeWarningLimit: 900 },
+  optimizeDeps: { exclude: ['onnxruntime-web'] }, // keeps ORT's wasm URL resolvable in dev
+  test: { include: ['src/**/*.test.js'] },
+});

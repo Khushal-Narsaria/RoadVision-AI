@@ -1,0 +1,77 @@
+/* RoadVision, Khushal Narsaria edition: "civic ink and signal teal" identity.
+   Atkinson Hyperlegible for reading, JetBrains Mono for figures. */
+:root {
+  --font-display: 'Atkinson Hyperlegible', system-ui, sans-serif;
+  --font-body: 'Atkinson Hyperlegible', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono Variable', ui-monospace, Menlo, monospace;
+  --radius-sm: 4px;
+  --radius: 8px;
+  --radius-lg: 12px;
+  --nav-w: 0px;
+  --ease: cubic-bezier(0.3, 0.6, 0.2, 1);
+  --dur: 160ms;
+
+  color-scheme: dark;
+  --bg: #0a0f1a;
+  --surface: #111827;
+  --surface-2: #182235;
+  --border: #233049;
+  --border-strong: #33425f;
+  --text: #e7edf6;
+  --text-muted: #9fb0c8;
+  --accent: #2dd4bf;
+  --accent-hover: #5eead4;
+  --on-accent: #032421;
+  --accent-text: #5eead4;
+  --accent-soft: rgba(45, 212, 191, 0.12);
+  --focus: #5eead4;
+  --danger: #ff8080;
+  --success: #4ade80;
+  --sev-minor: #4ade80;
+  --sev-moderate: #e3c84a;
+  --sev-severe: #fb923c;
+  --sev-critical: #f8566a;
+  --st-reported: #93a5c4;
+  --st-verified: #7cc4ff;
+  --st-in_progress: #2dd4bf;
+  --st-resolved: #4ade80;
+  --st-rejected: #8796ad;
+  --chart-1: #2dd4bf;
+  --chart-2: #f2b84b;
+  --chart-grid: #1e2a3f;
+  --shadow: 0 10px 30px -18px rgba(0, 0, 0, 0.7);
+  --map-filter: invert(1) hue-rotate(195deg) brightness(0.85) saturate(0.5) contrast(0.95);
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
+  --bg: #f3f6fa;
+  --surface: #ffffff;
+  --surface-2: #eaf0f6;
+  --border: #d3dce8;
+  --border-strong: #b6c3d4;
+  --text: #0d1728;
+  --text-muted: #4a5a71;
+  --accent: #0f766e;
+  --accent-hover: #115e59;
+  --on-accent: #ffffff;
+  --accent-text: #0f6b64;
+  --accent-soft: rgba(15, 118, 110, 0.1);
+  --focus: #0f6b64;
+  --danger: #c62f3b;
+  --success: #1a7a43;
+  --sev-minor: #1a8a4c;
+  --sev-moderate: #8a7810;
+  --sev-severe: #c2540f;
+  --sev-critical: #cf2d43;
+  --st-reported: #4f6283;
+  --st-verified: #1f6fc4;
+  --st-in_progress: #0f766e;
+  --st-resolved: #1a7a43;
+  --st-rejected: #5f6f85;
+  --chart-1: #0f766e;
+  --chart-2: #c07a0a;
+  --chart-grid: #e1e8f0;
+  --shadow: 0 10px 30px -22px rgba(13, 23, 40, 0.35);
+  --map-filter: saturate(0.7);
+}

@@ -1,0 +1,458 @@
+{
+ "now": "2026-12-01T12:00:00Z",
+ "reports": [
+  {
+   "id": 1,
+   "severity": "critical",
+   "status": "reported",
+   "damage_type": "pothole",
+   "lat": 13.0634,
+   "lng": 80.2452,
+   "address": "Anna Salai, near Spencer Plaza",
+   "created_at": "2026-11-30T07:12:00Z",
+   "resolved_at": null
+  },
+  {
+   "id": 2,
+   "severity": "severe",
+   "status": "verified",
+   "damage_type": "alligator_crack",
+   "lat": 13.0651,
+   "lng": 80.2478,
+   "address": "Anna Salai, Thousand Lights signal",
+   "created_at": "2026-11-29T00:00:00Z",
+   "resolved_at": null
+  },
+  {
+   "id": 3,
+   "severity": "moderate",
+   "status": "in_progress",
+   "damage_type": "pothole",
+   "lat": 13.0619,
+   "lng": 80.2431,
+   "address": "Whites Road junction",
+   "created_at": "2026-11-28T09:36:00Z",
+   "resolved_at": null
+  },
+  {
+   "id": 4,
+   "severity": "critical",
+   "status": "verified",
+   "damage_type": "surface_damage",
+   "lat": 13.0118,
+   "lng": 80.2209,
+   "address": "Guindy, Kathipara approach road",
+   "created_at": "2026-11-27T12:00:00Z",
+   "resolved_at": null
+  },
+  {
+   "id": 5,
+   "severity": "moderate",
+   "status": "reported",
+   "damage_type": "longitudinal_crack",
+   "lat": 13.0402,
+   "lng": 80.2339,
+   "address": "T. Nagar, Usman Road",
+   "created_at": "2026-11-25T00:00:00Z",
+   "resolved_at": null
+  },
+  {
+   "id": 6,
+   "severity": "severe",
+   "status": "in_progress",
+   "damage_type": "manhole_drain",
+   "lat": 13.0335,
+   "lng": 80.2678,
+   "address": "Mylapore, Luz Church Road",
+   "created_at": "2026-11-23T16:48:00Z",
+   "resolved_at": null
+  },
+  {
+   "id": 7,
+   "severity": "severe",
+   "status": "reported",
+   "damage_type": "pothole",
+   "lat": 13.0851,
+   "lng": 80.2103,
+   "address": "Anna Nagar, 6th Main Road",
+   "created_at": "2026-11-22T12:00:00Z",
+   "resolved_at": null
+  },
+  {
+   "id": 8,
+   "severity": "minor",
+   "status": "resolved",
+   "damage_type": "transverse_crack",
+   "lat": 13.0583,
+   "lng": 80.2645,
+   "address": "Marina Beach Road, Chepauk",
+   "created_at": "2026-11-20T12:00:00Z",
+   "resolved_at": "2026-11-24T12:00:00Z"
+  },
+  {
+   "id": 9,
+   "severity": "critical",
+   "status": "in_progress",
+   "damage_type": "pothole",
+   "lat": 12.9817,
+   "lng": 80.2183,
+   "address": "Velachery Main Road, near the MRTS station",
+   "created_at": "2026-11-18T00:00:00Z",
+   "resolved_at": null
+  },
+  {
+   "id": 10,
+   "severity": "moderate",
+   "status": "rejected",
+   "damage_type": "pothole",
+   "lat": 13.0638,
+   "lng": 80.2449,
+   "address": "Anna Salai, near Spencer Plaza",
+   "created_at": "2026-11-14T12:00:00Z",
+   "resolved_at": null
+  },
+  {
+   "id": 11,
+   "severity": "severe",
+   "status": "resolved",
+   "damage_type": "alligator_crack",
+   "lat": 13.1172,
+   "lng": 80.2522,
+   "address": "Perambur Barracks Road",
+   "created_at": "2026-11-10T12:00:00Z",
+   "resolved_at": "2026-11-16T12:00:00Z"
+  },
+  {
+   "id": 12,
+   "severity": "moderate",
+   "status": "resolved",
+   "damage_type": "surface_damage",
+   "lat": 13.0067,
+   "lng": 80.2571,
+   "address": "Adyar, Lattice Bridge Road",
+   "created_at": "2026-11-05T12:00:00Z",
+   "resolved_at": "2026-11-14T12:00:00Z"
+  },
+  {
+   "id": 13,
+   "severity": "minor",
+   "status": "resolved",
+   "damage_type": "pothole",
+   "lat": 13.0405,
+   "lng": 80.2344,
+   "address": "T. Nagar, Pondy Bazaar",
+   "created_at": "2026-10-29T12:00:00Z",
+   "resolved_at": "2026-11-01T12:00:00Z"
+  },
+  {
+   "id": 14,
+   "severity": "critical",
+   "status": "resolved",
+   "damage_type": "manhole_drain",
+   "lat": 13.1101,
+   "lng": 80.2893,
+   "address": "Royapuram, fish market circle",
+   "created_at": "2026-10-21T12:00:00Z",
+   "resolved_at": "2026-10-23T12:00:00Z"
+  },
+  {
+   "id": 15,
+   "severity": "minor",
+   "status": "resolved",
+   "damage_type": "longitudinal_crack",
+   "lat": 12.9526,
+   "lng": 80.1431,
+   "address": "GST Road, Chromepet",
+   "created_at": "2026-10-14T12:00:00Z",
+   "resolved_at": "2026-10-26T12:00:00Z"
+  },
+  {
+   "id": 16,
+   "severity": "severe",
+   "status": "resolved",
+   "damage_type": "pothole",
+   "lat": 13.0827,
+   "lng": 80.2707,
+   "address": "Park Town, near Central station",
+   "created_at": "2026-10-05T12:00:00Z",
+   "resolved_at": "2026-10-10T12:00:00Z"
+  },
+  {
+   "id": 17,
+   "severity": "moderate",
+   "status": "resolved",
+   "damage_type": "transverse_crack",
+   "lat": 13.05,
+   "lng": 80.2121,
+   "address": "Vadapalani, Arcot Road",
+   "created_at": "2026-09-26T12:00:00Z",
+   "resolved_at": "2026-10-04T12:00:00Z"
+  },
+  {
+   "id": 18,
+   "severity": "critical",
+   "status": "resolved",
+   "damage_type": "pothole",
+   "lat": 13.0012,
+   "lng": 80.2565,
+   "address": "Besant Nagar, 2nd Avenue",
+   "created_at": "2026-09-13T12:00:00Z",
+   "resolved_at": "2026-09-15T00:00:00Z"
+  },
+  {
+   "id": 19,
+   "severity": "moderate",
+   "status": "resolved",
+   "damage_type": "surface_damage",
+   "lat": 13.0732,
+   "lng": 80.2609,
+   "address": "Egmore, Pantheon Road",
+   "created_at": "2026-08-31T12:00:00Z",
+   "resolved_at": "2026-09-11T12:00:00Z"
+  },
+  {
+   "id": 20,
+   "severity": "severe",
+   "status": "resolved",
+   "damage_type": "alligator_crack",
+   "lat": 12.9249,
+   "lng": 80.1,
+   "address": "Tambaram, GST Road",
+   "created_at": "2026-08-15T12:00:00Z",
+   "resolved_at": "2026-08-22T12:00:00Z"
+  },
+  {
+   "id": 21,
+   "severity": "moderate",
+   "status": "resolved",
+   "damage_type": "pothole",
+   "lat": 13.0359,
+   "lng": 80.2479,
+   "address": "Alwarpet, TTK Road",
+   "created_at": "2026-07-29T12:00:00Z",
+   "resolved_at": "2026-08-04T12:00:00Z"
+  },
+  {
+   "id": 22,
+   "severity": "minor",
+   "status": "resolved",
+   "damage_type": "manhole_drain",
+   "lat": 13.0878,
+   "lng": 80.2785,
+   "address": "Sowcarpet, Mint Street",
+   "created_at": "2026-07-13T12:00:00Z",
+   "resolved_at": "2026-07-28T12:00:00Z"
+  },
+  {
+   "id": 23,
+   "severity": "severe",
+   "status": "resolved",
+   "damage_type": "pothole",
+   "lat": 13.0213,
+   "lng": 80.2231,
+   "address": "Saidapet, Anna Salai",
+   "created_at": "2026-06-26T12:00:00Z",
+   "resolved_at": "2026-06-30T12:00:00Z"
+  },
+  {
+   "id": 24,
+   "severity": "moderate",
+   "status": "resolved",
+   "damage_type": "longitudinal_crack",
+   "lat": 13.0674,
+   "lng": 80.2376,
+   "address": "Nungambakkam High Road",
+   "created_at": "2026-06-14T12:00:00Z",
+   "resolved_at": "2026-06-24T12:00:00Z"
+  }
+ ],
+ "expected_summary": {
+  "totals": {
+   "total": 24,
+   "open": 8,
+   "resolved": 15,
+   "rejected": 1,
+   "critical_open": 3,
+   "overdue": 4,
+   "resolution_rate": 65.2
+  },
+  "by_status": {
+   "reported": 3,
+   "verified": 2,
+   "in_progress": 3,
+   "resolved": 15,
+   "rejected": 1
+  },
+  "by_severity_open": {
+   "minor": 0,
+   "moderate": 2,
+   "severe": 3,
+   "critical": 3
+  },
+  "by_type": {
+   "pothole": 9,
+   "alligator_crack": 3,
+   "longitudinal_crack": 3,
+   "manhole_drain": 3,
+   "surface_damage": 3,
+   "transverse_crack": 2
+  },
+  "resolution": {
+   "count": 15,
+   "median_hours": 144.0,
+   "mean_hours": 165.6
+  },
+  "timeline": [
+   {
+    "month": "2026-07",
+    "reported": 2,
+    "resolved": 1
+   },
+   {
+    "month": "2026-08",
+    "reported": 2,
+    "resolved": 2
+   },
+   {
+    "month": "2026-09",
+    "reported": 2,
+    "resolved": 2
+   },
+   {
+    "month": "2026-10",
+    "reported": 4,
+    "resolved": 4
+   },
+   {
+    "month": "2026-11",
+    "reported": 11,
+    "resolved": 4
+   },
+   {
+    "month": "2026-12",
+    "reported": 0,
+    "resolved": 0
+   }
+  ],
+  "hotspots": [
+   {
+    "cell": "1306:8024",
+    "label": "Anna Salai, near Spencer Plaza",
+    "lat": 13.06347,
+    "lng": 80.24537,
+    "open": 3,
+    "critical": 1
+   },
+   {
+    "cell": "1298:8021",
+    "label": "Velachery Main Road, near the MRTS station",
+    "lat": 12.9817,
+    "lng": 80.2183,
+    "open": 1,
+    "critical": 1
+   },
+   {
+    "cell": "1301:8022",
+    "label": "Guindy, Kathipara approach road",
+    "lat": 13.0118,
+    "lng": 80.2209,
+    "open": 1,
+    "critical": 1
+   },
+   {
+    "cell": "1303:8026",
+    "label": "Mylapore, Luz Church Road",
+    "lat": 13.0335,
+    "lng": 80.2678,
+    "open": 1,
+    "critical": 0
+   },
+   {
+    "cell": "1304:8023",
+    "label": "T. Nagar, Usman Road",
+    "lat": 13.0402,
+    "lng": 80.2339,
+    "open": 1,
+    "critical": 0
+   },
+   {
+    "cell": "1308:8021",
+    "label": "Anna Nagar, 6th Main Road",
+    "lat": 13.0851,
+    "lng": 80.2103,
+    "open": 1,
+    "critical": 0
+   }
+  ]
+ },
+ "expected_alerts": [
+  {
+   "id": "overdue-4",
+   "kind": "overdue",
+   "report_ids": [
+    4
+   ],
+   "severity": "critical",
+   "title": "Overdue critical report",
+   "message": "Guindy, Kathipara approach road has been open 4.0 days (target 2 days).",
+   "at": "2026-11-27T12:00:00Z"
+  },
+  {
+   "id": "overdue-6",
+   "kind": "overdue",
+   "report_ids": [
+    6
+   ],
+   "severity": "severe",
+   "title": "Overdue severe report",
+   "message": "Mylapore, Luz Church Road has been open 7.8 days (target 5 days).",
+   "at": "2026-11-23T16:48:00Z"
+  },
+  {
+   "id": "overdue-7",
+   "kind": "overdue",
+   "report_ids": [
+    7
+   ],
+   "severity": "severe",
+   "title": "Overdue severe report",
+   "message": "Anna Nagar, 6th Main Road has been open 9.0 days (target 5 days).",
+   "at": "2026-11-22T12:00:00Z"
+  },
+  {
+   "id": "overdue-9",
+   "kind": "overdue",
+   "report_ids": [
+    9
+   ],
+   "severity": "critical",
+   "title": "Overdue critical report",
+   "message": "Velachery Main Road, near the MRTS station has been open 13.5 days (target 2 days).",
+   "at": "2026-11-18T00:00:00Z"
+  },
+  {
+   "id": "critical-1",
+   "kind": "critical",
+   "report_ids": [
+    1
+   ],
+   "severity": "critical",
+   "title": "Critical damage reported",
+   "message": "Anna Salai, near Spencer Plaza needs action within 48 hours.",
+   "at": "2026-11-30T07:12:00Z"
+  },
+  {
+   "id": "cluster-1306:8024",
+   "kind": "cluster",
+   "report_ids": [
+    1,
+    2,
+    3
+   ],
+   "severity": "critical",
+   "title": "3 open reports within about 1 km",
+   "message": "Damage is clustering around Anna Salai, near Spencer Plaza.",
+   "at": "2026-11-30T07:12:00Z"
+  }
+ ]
+}

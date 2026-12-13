@@ -31,8 +31,18 @@ venv/
 .env
 
 # Backend specific
-backend/training_data_enrichment/
 backend/runs/
-*.pt
-!backend/road_damage_best.pt
+backend/models/*.pt
+*.db
+*.db-journal
 .venv/
+.venv-conda/
+.ruff_cache/
+.pytest_cache/
+
+# Frontend generated
+public/models/
+public/ort/
+coverage/
+test-results/
+playwright-report/
